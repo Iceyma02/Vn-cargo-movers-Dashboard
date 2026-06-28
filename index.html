@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Operations Dashboard Proposal — VN Cargo Movers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#13233A; --steel:#3D5468; --orange:#E2762E; --manifest:#F2EDE3;
+    --green:#4F8B6E; --offwhite:#FAF8F4; --ink:#1B2734; --line: rgba(19,35,58,0.14);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--offwhite);color:var(--ink);font-family:'IBM Plex Sans', sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;}
+  a{color:inherit;}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 32px;}
+  .waybill-bar{background:var(--navy);color:var(--manifest);font-family:'IBM Plex Mono', monospace;font-size:12px;letter-spacing:0.06em;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.08);}
+  .waybill-bar .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+  .waybill-bar span{opacity:0.75;} .waybill-bar strong{color:var(--orange);opacity:1;}
+  .hero{background:var(--navy);color:var(--offwhite);padding:64px 0 56px;}
+  .hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;margin-bottom:48px;flex-wrap:wrap;}
+  .brand-mark{font-family:'Space Grotesk', sans-serif;font-weight:700;font-size:15px;letter-spacing:0.02em;}
+  .brand-mark span{color:var(--orange);}
+  .prepared-for{text-align:right;font-size:13px;color:rgba(250,248,244,0.65);}
+  .prepared-for strong{display:block;color:var(--offwhite);font-size:14px;font-weight:600;margin-bottom:2px;}
+  .hero-eyebrow{font-family:'IBM Plex Mono', monospace;font-size:13px;letter-spacing:0.12em;text-transform:uppercase;color:var(--orange);margin-bottom:18px;}
+  .hero h1{font-family:'Space Grotesk', sans-serif;font-weight:700;font-size:clamp(30px, 4.6vw, 50px);line-height:1.1;letter-spacing:-0.01em;max-width:760px;margin-bottom:22px;}
+  .hero h1 em{font-style:normal;color:var(--orange);}
+  .hero-sub{font-size:17px;color:rgba(250,248,244,0.78);max-width:580px;}
+  .stat-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,0.1);margin-top:48px;border-top:1px solid rgba(255,255,255,0.1);border-bottom:1px solid rgba(255,255,255,0.1);}
+  @media (max-width:700px){.stat-strip{grid-template-columns:repeat(2,1fr);}}
+  .stat{background:var(--navy);padding:20px 18px;}
+  .stat .num{font-family:'Space Grotesk', sans-serif;font-weight:700;font-size:26px;color:var(--orange);}
+  .stat .lbl{font-size:11.5px;color:rgba(250,248,244,0.6);text-transform:uppercase;letter-spacing:0.04em;margin-top:4px;}
+  .section-nav{background:var(--offwhite);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10;backdrop-filter:blur(6px);}
+  .section-nav .wrap{display:flex;gap:28px;overflow-x:auto;padding:14px 32px;font-family:'IBM Plex Mono', monospace;font-size:11.5px;letter-spacing:0.04em;}
+  .section-nav a{color:var(--steel);text-decoration:none;white-space:nowrap;text-transform:uppercase;}
+  .section-nav a:hover{color:var(--orange);}
+  section{padding:80px 0;}
+  section.tight{padding:60px 0;}
+  .section-tag{font-family:'IBM Plex Mono', monospace;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:var(--orange);display:flex;align-items:center;gap:10px;margin-bottom:18px;}
+  .section-tag::before{content:'';width:24px;height:1px;background:var(--orange);}
+  h2{font-family:'Space Grotesk', sans-serif;font-weight:700;font-size:clamp(25px,3.2vw,36px);letter-spacing:-0.01em;margin-bottom:18px;color:var(--navy);max-width:720px;}
+  .lede{font-size:16.5px;color:var(--steel);max-width:640px;margin-bottom:8px;}
+  hr.divider{border:none;border-top:1px dashed var(--line);margin:0;}
+  .problem-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);margin-top:44px;border:1px solid var(--line);}
+  @media (max-width:760px){.problem-grid{grid-template-columns:1fr;}}
+  .problem-card{background:var(--offwhite);padding:28px 26px;}
+  .problem-card .tag-id{font-family:'IBM Plex Mono', monospace;font-size:11px;color:var(--orange);letter-spacing:0.08em;margin-bottom:14px;display:block;}
+  .problem-card h3{font-family:'Space Grotesk', sans-serif;font-size:18px;font-weight:600;color:var(--navy);margin-bottom:10px;}
+  .problem-card p{font-size:14.5px;color:var(--steel);}
+  .module-list{margin-top:40px;border-top:1px solid var(--line);}
+  .module{display:grid;grid-template-columns:64px 1fr 1fr;gap:32px;padding:28px 0;border-bottom:1px solid var(--line);align-items:start;}
+  @media (max-width:760px){.module{grid-template-columns:1fr;gap:10px;}}
+  .module-num{font-family:'IBM Plex Mono', monospace;font-size:13px;color:var(--orange);padding-top:3px;}
+  .module h3{font-family:'Space Grotesk', sans-serif;font-size:18px;font-weight:600;color:var(--navy);margin-bottom:8px;}
+  .module .module-desc p{font-size:14.5px;color:var(--steel);}
+  .module-right{font-size:14px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:6px;padding:14px 16px;}
+  .module-right .right-label{font-family:'IBM Plex Mono', monospace;font-size:10.5px;text-transform:uppercase;letter-spacing:0.08em;color:var(--green);margin-bottom:8px;display:block;}
+  .module-right ul{padding-left:18px;}
+  .module-right li{margin-bottom:5px;font-size:13.5px;color:var(--steel);}
+  .align-band{background:var(--navy);color:var(--offwhite);}
+  .align-card{border-left:2px solid var(--orange);padding-left:22px;margin-top:36px;max-width:680px;}
+  .align-card .quote-tag{font-family:'IBM Plex Mono', monospace;font-size:11px;color:var(--orange);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:10px;display:block;}
+  .align-card blockquote{font-family:'Space Grotesk', sans-serif;font-size:18px;font-weight:500;line-height:1.4;margin-bottom:14px;color:#fff;}
+  .align-card p{font-size:14.5px;color:rgba(250,248,244,0.7);}
+  .roadmap{margin-top:44px;position:relative;}
+  .roadmap::before{content:'';position:absolute;left:13px;top:8px;bottom:8px;width:1px;background:var(--line);}
+  .phase{display:grid;grid-template-columns:28px 1fr;gap:24px;padding-bottom:34px;position:relative;}
+  .phase:last-child{padding-bottom:0;}
+  .phase-dot{width:28px;height:28px;border-radius:50%;background:var(--offwhite);border:2px solid var(--orange);display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono', monospace;font-size:11px;font-weight:600;color:var(--orange);z-index:1;}
+  .phase-meta{display:flex;gap:14px;align-items:baseline;margin-bottom:6px;flex-wrap:wrap;}
+  .phase h3{font-family:'Space Grotesk', sans-serif;font-size:17px;font-weight:600;color:var(--navy);}
+  .phase-time{font-family:'IBM Plex Mono', monospace;font-size:11.5px;color:var(--green);background:rgba(79,139,110,0.1);padding:2px 9px;border-radius:20px;}
+  .phase p{font-size:14.5px;color:var(--steel);max-width:600px;}
+  .cta{background:var(--navy);color:var(--offwhite);text-align:center;padding:80px 0;}
+  .cta .section-tag{justify-content:center;} .cta .section-tag::before{display:none;}
+  .cta h2{color:var(--offwhite);margin:0 auto 16px;max-width:600px;text-align:center;}
+  .cta p{color:rgba(250,248,244,0.7);max-width:520px;margin:0 auto 36px;}
+  .cta-buttons{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+  .btn{font-family:'IBM Plex Mono', monospace;font-size:13px;letter-spacing:0.04em;text-decoration:none;padding:14px 28px;border-radius:5px;display:inline-block;}
+  .btn-primary{background:var(--orange);color:#1B2734;font-weight:600;}
+  .btn-secondary{border:1px solid rgba(250,248,244,0.3);color:var(--offwhite);}
+  footer{background:var(--navy);border-top:1px solid rgba(255,255,255,0.08);padding:26px 0;}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-family:'IBM Plex Mono', monospace;font-size:11.5px;color:rgba(250,248,244,0.45);}
+</style>
+</head>
+<body>
+
+<div class="waybill-bar">
+  <div class="wrap">
+    <span>PROPOSAL REF: <strong>MATH-VNCARGO-0627</strong></span>
+    <span>ROUTE: <strong>SPREADSHEET → DASHBOARD</strong></span>
+    <span>ISSUED: <strong>27 JUN 2026</strong></span>
+    <span>PREPARED BY: <strong>MA TECHHUB</strong></span>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <div class="brand-mark">MA <span>TECH</span>HUB</div>
+      <div class="prepared-for"><strong>VN Cargo Movers</strong>Operations Dashboard — Proposal</div>
+    </div>
+    <div class="hero-eyebrow">Proposal · Abnormal Cargo & Project Logistics Intelligence</div>
+    <h1>Every load is custom. <em>Your tracking shouldn't be ad hoc too.</em></h1>
+    <p class="hero-sub">A live dashboard built on your existing cargo and project data — so abnormal loads, hazardous transport, and container staging are tracked with the same precision you already bring to moving them.</p>
+
+    <div class="stat-strip">
+      <div class="stat"><div class="num">1–34t</div><div class="lbl">Truck range handled</div></div>
+      <div class="stat"><div class="num">OOG</div><div class="lbl">Abnormal & project cargo</div></div>
+      <div class="stat"><div class="num">All</div><div class="lbl">SA coastal ports served</div></div>
+      <div class="stat"><div class="num">Hazmat</div><div class="lbl">+ reefer capability</div></div>
+    </div>
+  </div>
+</header>
+
+<nav class="section-nav">
+  <div class="wrap">
+    <a href="#problem">The Problem</a>
+    <a href="#solution">The Solution</a>
+    <a href="#modules">Dashboard Modules</a>
+    <a href="#alignment">Why This Fits</a>
+    <a href="#roadmap">Rollout Plan</a>
+  </div>
+</nav>
+
+<section id="problem">
+  <div class="wrap">
+    <div class="section-tag">01 · The Problem</div>
+    <h2>Container cartage, abnormal loads, hazmat, and project management — four service lines, one shared spreadsheet?</h2>
+    <p class="lede">VN Cargo's range is genuinely wide: containerized port transport, out-of-gauge abnormal cargo, hazardous goods, reefer, and full project management. That range is a strength — but it means your data is more varied than a standard freight company's, and harder to track with one generic system.</p>
+    <div class="problem-grid">
+      <div class="problem-card">
+        <span class="tag-id">GAP / 01</span>
+        <h3>No project-level view</h3>
+        <p>Your "Project Management" service implies multi-stage jobs — but there's likely no single dashboard tracking a project's cargo from port to final delivery as one thread.</p>
+      </div>
+      <div class="problem-card">
+        <span class="tag-id">GAP / 02</span>
+        <h3>Abnormal cargo, standard tracking</h3>
+        <p>OOG and abnormal transport loads need permits, escort coordination, and route planning that don't fit a normal load sheet — but probably get tracked in one anyway.</p>
+      </div>
+      <div class="problem-card">
+        <span class="tag-id">GAP / 03</span>
+        <h3>Port-side visibility ends at the gate</h3>
+        <p>Once containers move from coastal ports inland, visibility likely drops to "call the driver" — no live view of where cargo sits in the chain.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section id="solution">
+  <div class="wrap">
+    <div class="section-tag">02 · The Solution</div>
+    <h2>One dashboard that matches the range of what you actually move.</h2>
+    <p class="lede">Built on top of your existing fleet and load records. No new system to learn, no hardware, no change to how dispatch or drivers operate day to day.</p>
+  </div>
+</section>
+
+<section id="modules" class="tight">
+  <div class="wrap">
+    <div class="section-tag">Dashboard Modules</div>
+    <h2>Four modules matched to your actual service lines.</h2>
+    <div class="module-list">
+      <div class="module">
+        <div class="module-num">01</div>
+        <div class="module-desc"><h3>Project Cargo Tracker</h3><p>Multi-stage project loads tracked as a single thread from port to final delivery — instead of fragments spread across separate sheets per leg of the journey.</p></div>
+        <div class="module-right"><span class="right-label">Replaces</span><ul><li>Disconnected tracking per project stage</li><li>Manual status calls between port, depot, and client</li></ul></div>
+      </div>
+      <div class="module">
+        <div class="module-num">02</div>
+        <div class="module-desc"><h3>Abnormal & OOG Cargo Dashboard</h3><p>A dedicated view for out-of-gauge and abnormal loads — permit status, escort scheduling, and route notes in one place, separate from standard freight.</p></div>
+        <div class="module-right"><span class="right-label">Replaces</span><ul><li>Abnormal loads tracked the same as standard freight</li><li>Permit/escort details scattered across documents</li></ul></div>
+      </div>
+      <div class="module">
+        <div class="module-num">03</div>
+        <div class="module-desc"><h3>Port-to-Depot Visibility</h3><p>Container status from coastal port arrival through to final distribution — closing the visibility gap that usually opens once cargo leaves the port.</p></div>
+        <div class="module-right"><span class="right-label">Replaces</span><ul><li>Visibility gap after port handover</li><li>Reactive "where's my container" client calls</li></ul></div>
+      </div>
+      <div class="module">
+        <div class="module-num">04</div>
+        <div class="module-desc"><h3>Service-Line Performance Breakdown</h3><p>Volume and margin by service line — containerized, abnormal, hazmat, reefer — showing exactly where the business is strongest, instead of one blended number.</p></div>
+        <div class="module-right"><span class="right-label">Replaces</span><ul><li>Combined reporting that hides which service line performs best</li><li>Manual pivot tables rebuilt per quarter</li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="alignment" class="align-band">
+  <div class="wrap">
+    <div class="section-tag">03 · Why This Fits</div>
+    <h2 style="color:#fff">You already talk about synchronising cargo flows for efficiency. This is the tool that does it.</h2>
+    <div class="align-card">
+      <span class="quote-tag">Your stated approach</span>
+      <blockquote>"Our experience and understanding of complex supply and demand chains allows us to synchronise cargo flows with the objective of increasing the overall efficiency of client's particular logistical requirements."</blockquote>
+      <p>A live dashboard is the most direct expression of that synchronisation — instead of describing it to a client, you show it to them, in real time, project by project.</p>
+    </div>
+  </div>
+</section>
+
+<section id="roadmap">
+  <div class="wrap">
+    <div class="section-tag">04 · Rollout Plan</div>
+    <h2>Phased, low-disruption, proven before it's expanded.</h2>
+    <div class="roadmap">
+      <div class="phase">
+        <div class="phase-dot">1</div>
+        <div class="phase-content"><div class="phase-meta"><h3>Discovery</h3><span class="phase-time">Week 1</span></div><p>Review current fleet and load tracking at both depots — no changes made, just understanding how data flows today.</p></div>
+      </div>
+      <div class="phase">
+        <div class="phase-dot">2</div>
+        <div class="phase-content"><div class="phase-meta"><h3>Pilot — Project Cargo Tracker</h3><span class="phase-time">Weeks 2–3</span></div><p>Live module covering one active project end-to-end, built on a real month of your data.</p></div>
+      </div>
+      <div class="phase">
+        <div class="phase-dot">3</div>
+        <div class="phase-content"><div class="phase-meta"><h3>Full Rollout</h3><span class="phase-time">Weeks 4–6</span></div><p>Abnormal cargo dashboard, port-to-depot visibility, and service-line performance modules go live, with team training included.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <div class="section-tag">Next Step</div>
+    <h2>Let's map your fleet data in a 20-minute call.</h2>
+    <p>No commitment — just a working session to see your project, abnormal, and container cargo on one live dashboard.</p>
+    <div class="cta-buttons">
+      <a class="btn btn-primary" href="mailto:matechhubservices@gmail.com?subject=Operations%20Dashboard%20-%20VN%20Cargo%20Movers">Book a discovery call</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>MA TECHHUB · Sector Intelligence Platforms</span>
+    <span>Prepared for VN Cargo Movers · Rooihuisipark, Gauteng</span>
+  </div>
+</footer>
+
+</body>
+</html>
